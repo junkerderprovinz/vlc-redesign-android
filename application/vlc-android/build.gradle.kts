@@ -224,6 +224,19 @@ android {
 }
 
 val libraryExt = extensions.getByType<com.android.build.api.dsl.LibraryExtension>()
+// These upstream tests need the helpers VLC for Android keeps in the app
+// module's instrumented tests, so they cannot compile with the unit tests.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    if (name.endsWith("UnitTestKotlin")) exclude(
+        "**/repository/DirectoryRepositoryTest.kt",
+        "**/repository/ExternalSubRepositoryTest.kt",
+        "**/repository/SlaveRepositoryTest.kt",
+        "**/util/ModelsHelperTest.kt",
+        "**/util/StringsTest.kt",
+        "**/viewmodels/**",
+    )
+}
+
 tasks.register<Jar>("generateSources") {
     from(libraryExt.sourceSets.getByName("main").java.directories)
 }

@@ -115,4 +115,20 @@ class RdUpdateCheckTest {
         assertNull(RdUpdateCheck.resetAt("1000", now = 5_000_000L))
         assertNull(RdUpdateCheck.resetAt("soon", now = 0L))
     }
+
+    @Test
+    fun storesKeepTheirAppsUpToDate() {
+        assertTrue(RdUpdateCheck.updatedByStore("org.fdroid.fdroid"))
+        assertTrue(RdUpdateCheck.updatedByStore("org.fdroid.basic"))
+        assertTrue(RdUpdateCheck.updatedByStore("com.looker.droidify"))
+        assertTrue(RdUpdateCheck.updatedByStore("dev.imranr.obtainium.fdroid"))
+        assertTrue(RdUpdateCheck.updatedByStore("com.android.vending"))
+    }
+
+    @Test
+    fun anAppInstalledByHandChecksItself() {
+        assertFalse(RdUpdateCheck.updatedByStore(null))
+        assertFalse(RdUpdateCheck.updatedByStore("com.google.android.packageinstaller"))
+        assertFalse(RdUpdateCheck.updatedByStore("org.mozilla.firefox"))
+    }
 }

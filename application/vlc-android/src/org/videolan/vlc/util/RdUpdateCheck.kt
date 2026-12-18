@@ -59,10 +59,20 @@ object RdUpdateCheck {
     fun resetAt(header: String?, now: Long = System.currentTimeMillis()): Long? =
         header?.trim()?.toLongOrNull()?.times(1000L)?.takeIf { it > now }
 
+    /** F-Droid's clients, Obtainium and Google Play bring their own updates, so the app does not offer any */
+    private val STORES = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid",
+            "dev.imranr.obtainium", "dev.imranr.obtainium.fdroid", "com.android.vending")
+
+    fun updatedByStore(installer: String?): Boolean = installer in STORES
+
+    fun updatedByStore(context: Context): Boolean = updatedByStore(
+        if (android.os.Build.VERSION.SDK_INT >= 30) context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+        else @Suppress("DEPRECATION") context.packageManager.getInstallerPackageName(context.packageName))
+
     /** The newer release to offer, or null (switched off, checked today, skipped, none, offline) */
     suspend fun check(context: Context): Release? = withContext(Dispatchers.IO) {
         val settings = Settings.getInstance(context)
-        if (!settings.getBoolean(KEY_CHECK, true)) return@withContext null
+        if (updatedByStore(context) || !settings.getBoolean(KEY_CHECK, true)) return@withContext null
         val now = System.currentTimeMillis()
         if (now - settings.getLong(KEY_LAST, 0L) in 0 until INTERVAL) return@withContext null
         val release = try {
@@ -134,7 +144,7 @@ object RdUpdateCheck {
 
     /**
      * The newest published release (not a draft, not a pre-release) that has the Android APK
-     * `vlc-redesign-<version>-android.apk`; the order of the list does not matter
+     * `vlc-redesign-android.apk`; the order of the list does not matter
      */
     fun pick(releases: JSONArray): Release? {
         var best: Release? = null
@@ -146,7 +156,7 @@ object RdUpdateCheck {
             val assets = json.optJSONArray("assets") ?: continue
             for (i in 0 until assets.length()) {
                 val asset = assets.optJSONObject(i) ?: continue
-                if (asset.optString("name") != "vlc-redesign-$version-android.apk") continue
+                if (asset.optString("name") != "vlc-redesign-android.apk") continue
                 val url = asset.optString("browser_download_url")
                 // (the page of "What's new" too: only the project's releases page, as the download)
                 val page = json.optString("html_url").takeIf { it.startsWith("$RELEASES_PAGE/") } ?: RELEASES_PAGE

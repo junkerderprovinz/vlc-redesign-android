@@ -51,9 +51,10 @@ class OnboardingPrivacyFragment : OnboardingFragment() {
             settings.putSingle(org.videolan.vlc.util.OnlineSubtitles.KEY_AUTO, it)
         }
         // VLC Redesign's releases on GitHub, once a day (RdUpdateCheck)
-        row(rows, getString(R.string.rd_check_updates), getString(R.string.rd_update_check_daily), settings.getBoolean(org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, true)) {
-            settings.putSingle(org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, it)
-        }
+        if (!org.videolan.vlc.util.RdUpdateCheck.updatedByStore(requireContext()))
+            row(rows, getString(R.string.rd_check_updates), getString(R.string.rd_update_check_daily), settings.getBoolean(org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, true)) {
+                settings.putSingle(org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, it)
+            }
         val accent = String.format("#%06X", 0xFFFFFF and requireContext().rdAttr(R.attr.colorPrimary))
         view.findViewById<TextView>(R.id.design_credit).text =
                 HtmlCompat.fromHtml(getString(R.string.rd_about_designed_by, accent), HtmlCompat.FROM_HTML_MODE_LEGACY)

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the APK for every device as OUTDIR/vlc-redesign-VERSION-android.apk,
+# Builds the APK for every device as OUTDIR/vlc-redesign-android.apk,
 # the name the app's update check looks for. It is signed with the release key
 # when RD_KEYSTORE_FILE names one (RELEASE.md), and unsigned otherwise.
 #
@@ -41,4 +41,4 @@ fi
 "gradle-$gradle_version/bin/gradle" --no-daemon -PredesignVersion="$version" \
     ":application:app:assemble${build_type^}"
 cp "application/app/build/outputs/apk/$build_type/VLC-Android-$version-all.apk" \
-    "$out/vlc-redesign-$version-android.apk"
+    "$out/vlc-redesign-android.apk"

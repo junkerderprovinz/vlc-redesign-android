@@ -150,7 +150,8 @@ class OnboardingFragment : Fragment() {
             box.addView(r)
         }
         row(getString(org.videolan.vlc.R.string.rd_os_auto), org.videolan.vlc.util.OnlineSubtitles.KEY_AUTO, true)
-        row(getString(org.videolan.vlc.R.string.rd_check_updates), org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, true)
+        if (!org.videolan.vlc.util.RdUpdateCheck.updatedByStore(ctx))
+            row(getString(org.videolan.vlc.R.string.rd_check_updates), org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK, true)
         parent.addView(box, android.widget.RelativeLayout.LayoutParams(text.layoutParams.width, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             addRule(android.widget.RelativeLayout.BELOW, text.id)
             addRule(android.widget.RelativeLayout.ALIGN_START, text.id)

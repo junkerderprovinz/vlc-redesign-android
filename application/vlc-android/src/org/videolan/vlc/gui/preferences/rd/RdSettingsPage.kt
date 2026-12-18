@@ -196,6 +196,7 @@ class RdSettingsPage : BasePreferenceFragment(), SharedPreferences.OnSharedPrefe
         // the TV layout is always dark (applyTheme): its Theme row showed Dark whatever was pressed, a choice that
         // did nothing. Not shown there; a phone or a tablet keeps it.
         if (Settings.showTvUi) pref<Preference>(KEY_APP_THEME)?.isVisible = false
+        if (org.videolan.vlc.util.RdUpdateCheck.updatedByStore(requireContext())) pref<Preference>(org.videolan.vlc.util.RdUpdateCheck.KEY_CHECK)?.isVisible = false
         // the TV layout's size: "Automatic (150 %)" with the size found for this screen, then the sizes
         pref<ListPreference>(org.videolan.tools.KEY_RD_INTERFACE_SCALE)?.let { lp ->
             lp.isVisible = Settings.showTvUi

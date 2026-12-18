@@ -10,6 +10,6 @@ What it does:
 
 It installs next to VLC, so you can keep both.
 
-Where it comes from: Juxtopposed designed the new look, and KuchiSofts first built it on VLC for Android. This app continues from their code. VLC for Android and its engine are made by VideoLAN and the VLC contributors. VLC Redesign has no connection to VideoLAN, and VLC is a trademark of VideoLAN.
+Where it comes from: Juxtopposed designed the new look, MrDouglax made the first Android version of it, and KuchiSofts built on that with VLC for Android. This app continues from their code. VLC for Android and its engine are made by VideoLAN and the VLC contributors. VLC Redesign has no connection to VideoLAN, and VLC is a trademark of VideoLAN.
 
 Ideas and bug reports are welcome at https://github.com/junkerderprovinz/vlc-redesign/issues

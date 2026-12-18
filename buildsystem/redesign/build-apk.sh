@@ -3,12 +3,11 @@
 # the name the app's update check looks for. It is signed with the release key
 # when RD_KEYSTORE_FILE names one (RELEASE.md), and unsigned otherwise.
 #
-# Usage: buildsystem/redesign/build-apk.sh VERSION OUTDIR
+# Usage: buildsystem/redesign/build-apk.sh OUTDIR
 
 set -eo pipefail
 
-version=$1
-out=$(mkdir -p "$2" && cd "$2" && pwd)
+out=$(mkdir -p "$1" && cd "$1" && pwd)
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 
@@ -25,7 +24,7 @@ fi
 # F-Droid builds the web interface from its source too, so both APKs match.
 buildsystem/compile-remoteaccess.sh
 
-"gradle-$gradle_version/bin/gradle" --no-daemon -PredesignVersion="$version" \
-    :application:app:assembleRelease
+version=$(sed -n 's/^redesignVersion=//p' gradle.properties)
+"gradle-$gradle_version/bin/gradle" --no-daemon :application:app:assembleRelease
 cp "application/app/build/outputs/apk/release/VLC-Android-$version-all.apk" \
     "$out/vlc-redesign-android.apk"

@@ -2,13 +2,12 @@
 
 ## Version
 
-- `redesignVersionName` (root `build.gradle.kts`) is the app's version: About, What's new and the APK name
-  (`VLC-Android-<version>-<abi>.apk`). It follows the desktop's VLC Redesign version.
-- `versionCode` comes from `redesignVersionName` (from 0.5.5): `3100000 + 10 * (major * 10000 + minor * 100 +
-  patch)`, so 0.5.5 = `3105050`; each APK adds `10000000` and its ABI digit (arm64-v8a = `13105056`). Nothing to
-  raise by hand, and it only grows with the version whatever upstream's base. (Up to 0.5.4 the code was upstream's
-  3.7.2 = `30702xx` with a release counter in the tens digit: 0.5.4 = `3070290`, its last step; every new code is
-  above it, so 0.5.5 installs over 0.5.4.)
+- `redesignVersion` in `gradle.properties` is the app's version: About, What's new and the APK name. It follows
+  the desktop's VLC Redesign version. `redesignVersionCode` beside it is the universal APK's `versionCode`, which
+  F-Droid's update check reads; the build stops when the two do not match.
+- `versionCode` comes from the version: `3100000 + 10 * (major * 10000 + minor * 100 + patch)`, and each APK adds
+  `10000000` and its ABI digit (universal = 0), so 1.0.1 = `13200010`.
+- A release raises both, and the release commit is tagged `v<version>` here, which tells F-Droid to build it.
 
 ## Signing
 
@@ -24,7 +23,7 @@ from the environment:
 
 ```
 RD_KEYSTORE_FILE=... RD_KEYSTORE_PASSWORD=... RD_KEY_ALIAS=... \
-  buildsystem/redesign/build-apk.sh 1.0.1 dist
+  buildsystem/redesign/build-apk.sh dist
 ```
 
 Without the variables the APK is unsigned. F-Droid builds the same commit unsigned and ships it with our

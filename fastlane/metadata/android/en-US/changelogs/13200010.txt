@@ -1,6 +1,4 @@
-The first release on F-Droid.
+The first release of VLC Redesign for Android, continued from KuchiSofts' app.
 
-* Live TV sends your sign-in and the subtitle services' keys only to their own server.
-* Live TV accounts stay out of the phone's cloud backup.
-* Subtitles load in the background, so the picture keeps playing smoothly when you add one.
-* Two subtitle files with the same name each keep their own right-to-left setting.
+* It installs as its own app next to VLC.
+* Installed from F-Droid or Obtainium, it leaves updates to them and skips its own check.

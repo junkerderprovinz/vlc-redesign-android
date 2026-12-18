@@ -4,7 +4,7 @@ VLC for Android with the interface [Juxtopposed](https://www.youtube.com/@juxtop
 app of [VLC Redesign](https://github.com/junkerderprovinz/vlc-redesign) and plays with the real VLC engine and codecs.
 
 - **Download:** every [VLC Redesign release](https://github.com/junkerderprovinz/vlc-redesign/releases) carries
-  the APK. Its package is `io.github.junkerderprovinz.vlcredesign`, so it installs next to VLC.
+  the APK. Its package is `vlcredesign.halleluja.design`, so it installs next to VLC.
 - **Where it comes from:** the app started as a copy of
   [KuchiSofts' VLC Media Player Redesign for Android](https://github.com/KuchiSofts/vlc-redesign-android), which put
   the design on [VLC for Android](https://code.videolan.org/videolan/vlc-android) by the VideoLAN team and its

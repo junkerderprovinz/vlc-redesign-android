@@ -25,7 +25,7 @@ val remoteAccessVersions = Properties().apply {
 }
 
 // VLC Redesign's own: it installs beside VideoLAN's VLC (org.videolan.vlc)
-extra["appId"] = "io.github.junkerderprovinz.vlcredesign"
+extra["appId"] = "vlcredesign.halleluja.design"
 extra["redesignVersionName"] = redesignVersionName
 extra["versionCode"] = versionCodeVal
 extra["vlcMajorVersion"] = vlcMajorVersionVal

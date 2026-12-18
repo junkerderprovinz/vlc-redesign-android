@@ -29,7 +29,7 @@ RD_KEYSTORE_FILE=... RD_KEYSTORE_PASSWORD=... RD_KEY_ALIAS=... \
 
 Without the variables `signedRelease` falls back to upstream's `keyStoreFile` / `storealias` / `storepwd`
 Gradle properties; with neither, use `assembleRelease` (unsigned) and sign with `apksigner` afterwards.
-The application id is `io.github.junkerderprovinz.vlcredesign` (`.debug` for debug builds): the app installs beside VLC. The
+The application id is `vlcredesign.halleluja.design` (`.debug` for debug builds): the app installs beside VLC. The
 release key is kept outside the repository; every release must be signed with the same key, or users cannot update.
 
 Check the result: `apksigner verify --print-certs <apk>` (v1 + v2 schemes) and `aapt dump badging <apk>`

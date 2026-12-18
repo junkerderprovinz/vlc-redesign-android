@@ -1,0 +1,3 @@
+The APK leaves out the dependency list that Google Play encrypts into an app's signature, so F-Droid can build and ship the same app.
+
+VLC Redesign for Android continues KuchiSofts' app. It installs as its own app next to VLC, and when F-Droid or Obtainium installed it, they take care of updates.

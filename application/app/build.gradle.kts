@@ -29,6 +29,12 @@ android {
         }
     }
 
+    // F-Droid's scanner refuses the dependency list Google encrypts into the signing block.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     dataBinding {
         enable = true
     }

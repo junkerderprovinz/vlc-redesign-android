@@ -28,3 +28,4 @@ version=$(sed -n 's/^redesignVersion=//p' gradle.properties)
 "gradle-$gradle_version/bin/gradle" --no-daemon :application:app:assembleRelease
 cp "application/app/build/outputs/apk/release/VLC-Android-$version-all.apk" \
     "$out/vlc-redesign-android.apk"
+python3 buildsystem/redesign/check-signing-blocks.py "$out/vlc-redesign-android.apk"

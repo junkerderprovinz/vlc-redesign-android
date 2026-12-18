@@ -49,18 +49,18 @@ class RdUpdateCheckTest {
     fun desktopOnlyReleaseDoesNotHideTheLastApk() {
         val list = JSONArray()
             .put(release("v0.6.4", "vlc-redesign-0.6.4-win64.zip", "vlc-redesign-0.6.4-macos-arm64.dmg"))
-            .put(release("v0.6.3", "vlc-redesign-0.6.3-win64.zip", "vlc-redesign-0.6.3-android.apk"))
-            .put(release("v0.6.2", "vlc-redesign-0.6.2-android.apk"))
+            .put(release("v0.6.3", "vlc-redesign-0.6.3-win64.zip", "vlc-redesign-android.apk"))
+            .put(release("v0.6.2", "vlc-redesign-android.apk"))
         val found = RdUpdateCheck.pick(list)
         assertEquals("0.6.3", found?.version)
-        assertEquals("https://github.com/junkerderprovinz/vlc-redesign/releases/download/v0.6.3/vlc-redesign-0.6.3-android.apk", found?.apkUrl)
+        assertEquals("https://github.com/junkerderprovinz/vlc-redesign/releases/download/v0.6.3/vlc-redesign-android.apk", found?.apkUrl)
         assertEquals("https://github.com/junkerderprovinz/vlc-redesign/releases/tag/v0.6.3", found?.pageUrl)
     }
 
     /** "What's new" opens only the project's own releases page, whatever page the answer names */
     @Test
     fun aPageElsewhereGivesTheReleasesPage() {
-        val elsewhere = release("v0.6.3", "vlc-redesign-0.6.3-android.apk").put("html_url", "https://example.org/releases/tag/v0.6.3")
+        val elsewhere = release("v0.6.3", "vlc-redesign-android.apk").put("html_url", "https://example.org/releases/tag/v0.6.3")
         assertEquals(RdUpdateCheck.RELEASES_PAGE, RdUpdateCheck.pick(JSONArray().put(elsewhere))?.pageUrl)
     }
 
@@ -69,29 +69,29 @@ class RdUpdateCheckTest {
     fun anApkElsewhereIsNotOffered() {
         val elsewhere = JSONObject().put("tag_name", "v0.9.0").put("draft", false).put("prerelease", false)
             .put("html_url", "https://example.org/releases/tag/v0.9.0")
-            .put("assets", JSONArray().put(JSONObject().put("name", "vlc-redesign-0.9.0-android.apk")
-                .put("browser_download_url", "https://example.org/download/vlc-redesign-0.9.0-android.apk")))
-        val list = JSONArray().put(elsewhere).put(release("v0.6.3", "vlc-redesign-0.6.3-android.apk"))
+            .put("assets", JSONArray().put(JSONObject().put("name", "vlc-redesign-android.apk")
+                .put("browser_download_url", "https://example.org/download/vlc-redesign-android.apk")))
+        val list = JSONArray().put(elsewhere).put(release("v0.6.3", "vlc-redesign-android.apk"))
         assertEquals("0.6.3", RdUpdateCheck.pick(list)?.version)
     }
 
     @Test
     fun draftsPrereleasesAndOtherApksAreSkipped() {
         val list = JSONArray()
-            .put(release("v0.7.0", "vlc-redesign-0.7.0-android.apk", draft = true))
-            .put(release("v0.6.9", "vlc-redesign-0.6.9-android.apk", prerelease = true))
-            // an APK of another version or name is not this release's app
-            .put(release("v0.6.8", "vlc-redesign-0.6.7-android.apk", "vlc-redesign-0.6.8-android-tv.apk"))
-            .put(release("v0.6.5", "vlc-redesign-0.6.5-android.apk"))
+            .put(release("v0.7.0", "vlc-redesign-android.apk", draft = true))
+            .put(release("v0.6.9", "vlc-redesign-android.apk", prerelease = true))
+            // an APK of another name is not this app
+            .put(release("v0.6.8", "vlc-redesign-0.6.8-android.apk", "vlc-redesign-android-tv.apk"))
+            .put(release("v0.6.5", "vlc-redesign-android.apk"))
         assertEquals("0.6.5", RdUpdateCheck.pick(list)?.version)
     }
 
     @Test
     fun orderOfTheListDoesNotMatter() {
         val list = JSONArray()
-            .put(release("v0.6.1", "vlc-redesign-0.6.1-android.apk"))
-            .put(release("v0.10.0", "vlc-redesign-0.10.0-android.apk"))
-            .put(release("v0.9.2", "vlc-redesign-0.9.2-android.apk"))
+            .put(release("v0.6.1", "vlc-redesign-android.apk"))
+            .put(release("v0.10.0", "vlc-redesign-android.apk"))
+            .put(release("v0.9.2", "vlc-redesign-android.apk"))
         assertEquals("0.10.0", RdUpdateCheck.pick(list)?.version)
     }
 

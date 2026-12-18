@@ -13,6 +13,9 @@ android {
 
     packaging {
         jniLibs {
+            // libVLC's libraries come stripped from Maven. Stripping again would make the APK
+            // depend on which NDK the build machine has, or whether it has one.
+            keepDebugSymbols += "**/*.so"
             pickFirsts += listOf(
                 "lib/armeabi-v7a/libc++_shared.so",
                 "lib/armeabi/libc++_shared.so",
@@ -81,6 +84,11 @@ android {
         getByName("release") {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // VLC Redesign: our release APK differs from an unsigned one, such as F-Droid's build,
+            // only by its signature, which F-Droid copies onto its build
+            if (!System.getenv("RD_KEYSTORE_FILE").isNullOrEmpty()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         getByName("signedRelease") {
             signingConfig = signingConfigs.getByName("release")

@@ -21,7 +21,10 @@ extensions.configure<com.android.build.api.dsl.SettingsExtension> {
     buildToolsVersion = "36.0.0"
 }
 
-include(":libvlcjni:libvlc", ":medialibrary")
+// Without a libvlcjni checkout from compile.sh, libVLC and the media library come from Maven.
+if (file("libvlcjni").isDirectory) {
+    include(":libvlcjni:libvlc", ":medialibrary")
+}
 include(
     ":application:tools",
     ":application:resources",

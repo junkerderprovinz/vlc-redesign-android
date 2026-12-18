@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build, for comparing the APK with F-Droid's
+        default: 1.0.0
 
 permissions:
   contents: read
@@ -23,9 +27,12 @@ jobs:
           persist-credentials: false
 
       - name: Build the APK
+        env:
+          VERSION: ${{ inputs.version || '1.0.0' }}
         run: |
           export JAVA_HOME=$JAVA_HOME_21_X64
-          buildsystem/redesign/build-apk.sh 1.0.0 dist
+          node --version
+          buildsystem/redesign/build-apk.sh "$VERSION" dist
 
       - name: Test the update check
         run: |

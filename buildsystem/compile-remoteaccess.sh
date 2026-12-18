@@ -249,7 +249,8 @@ if [ "$INIT_ONLY" != 1 ]; then
         fi
     fi
 
-    npm install
-    npm run build-android
+    npm ci
+    # The web interface embeds its short git hash, and git picks the length from the clone's size
+    GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.abbrev GIT_CONFIG_VALUE_0=9 npm run build-android
     cd "$CURRENT_DIR"
 fi

@@ -66,8 +66,10 @@ dependencies {
     api(libs.kotlinx.coroutines.android)
 
     api(project(":application:tools"))
-    add("devApi", project(":libvlcjni:libvlc"))
-    add("devApi", project(":medialibrary"))
+    if (findProject(":libvlcjni:libvlc") != null) {
+        add("devApi", project(":libvlcjni:libvlc"))
+        add("devApi", project(":medialibrary"))
+    }
     add("debugApi", "org.videolan.android:libvlc-all:${rootProject.extra["libvlcVersion"]}")
     add("debugApi", "org.videolan.android:medialibrary-all:${rootProject.extra["medialibraryVersion"]}")
     add("releaseApi", "org.videolan.android:libvlc-all:${rootProject.extra["libvlcVersion"]}")

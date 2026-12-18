@@ -1,8 +1,3 @@
-import java.net.InetAddress
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.TimeZone
-
 plugins {
     id("vlc.android.library")
     kotlin("kapt")
@@ -10,8 +5,10 @@ plugins {
     id("kotlin-parcelize")
 }
 
+// A fixed length, as git picks the default one from the clone's size and a shallow clone
+// would make a different APK than a full one
 val buildRevision = providers.exec {
-    commandLine("git", "rev-parse", "--short", "HEAD")
+    commandLine("git", "rev-parse", "--short=9", "HEAD")
 }.standardOutput.asText.get().trim()
 
 val vlcMajorVersionVal = rootProject.extra["vlcMajorVersion"] as Int
@@ -23,25 +20,13 @@ val medialibraryVersionVal = rootProject.extra["medialibraryVersion"].toString()
 val toolchainNdkVersionVal = rootProject.extra["toolchainNdkVersion"].toString()
 val toolchainNdkPathVal = rootProject.extra["tooclchainNdkPath"] as String?
 
-fun buildTime(): String {
-    if (providers.gradleProperty("forceDeterministic").isPresent) {
-        val code = providers.exec {
-            commandLine("git", "show", "--no-patch", "--format=%cd", "--date=format-local:%Y-%m-%d")
-        }.standardOutput.asText.get().trim()
-        return code
-    }
-    val sdf = SimpleDateFormat("yyyy-MM-dd")
-    sdf.timeZone = TimeZone.getTimeZone("UTC")
-    return sdf.format(Date())
-}
+// VLC Redesign: the commit's date and the project's name, so that F-Droid's build of a commit
+// is the same APK as ours (reproducible builds), and never the account or computer that built it
+fun buildTime(): String = providers.exec {
+    commandLine("git", "show", "--no-patch", "--format=%cs", "HEAD")
+}.standardOutput.asText.get().trim()
 
-fun hostName(): String {
-    if (providers.gradleProperty("forceDeterministic").isPresent) {
-        return providers.gradleProperty("forcedHostName").orNull ?: "Unknown"
-    }
-    // VLC Redesign: the project's name, never the account or computer that built it
-    return "VLC Redesign"
-}
+fun hostName(): String = "VLC Redesign"
 
 fun dav1dVersion(): String {
     var code = "0.0.0"
@@ -242,8 +227,10 @@ tasks.register<Jar>("generateSources") {
 }
 
 dependencies {
-    add("devApi", project(":libvlcjni:libvlc"))
-    add("devApi", project(":medialibrary"))
+    if (findProject(":libvlcjni:libvlc") != null) {
+        add("devApi", project(":libvlcjni:libvlc"))
+        add("devApi", project(":medialibrary"))
+    }
     add("debugApi", "org.videolan.android:libvlc-all:${rootProject.extra["libvlcVersion"]}")
     add("debugApi", "org.videolan.android:medialibrary-all:${rootProject.extra["medialibraryVersion"]}")
     add("releaseApi", "org.videolan.android:libvlc-all:${rootProject.extra["libvlcVersion"]}")

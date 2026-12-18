@@ -22,23 +22,10 @@ if [ ! -x "gradle-$gradle_version/bin/gradle" ]; then
     rm "$gradle_zip"
 fi
 
-# Gradle includes libvlcjni's project even when libVLC comes from Maven, so
-# the revision compile.sh tests with is checked out as it would be.
-libvlcjni_hash=$(sed -n '/^else/,/^fi/s/^ *LIBVLCJNI_TESTED_HASH=//p' buildsystem/compile.sh)
-if [ ! -d libvlcjni ]; then
-    git init -q libvlcjni
-    git -C libvlcjni fetch -q --depth=1 https://code.videolan.org/videolan/libvlcjni.git "$libvlcjni_hash"
-    git -C libvlcjni checkout -q FETCH_HEAD
-fi
+# F-Droid builds the web interface from its source too, so both APKs match.
+buildsystem/compile-remoteaccess.sh
 
-buildsystem/compile-remoteaccess.sh --download
-
-if [ -n "$RD_KEYSTORE_FILE" ]; then
-    build_type=signedRelease
-else
-    build_type=release
-fi
 "gradle-$gradle_version/bin/gradle" --no-daemon -PredesignVersion="$version" \
-    ":application:app:assemble${build_type^}"
-cp "application/app/build/outputs/apk/$build_type/VLC-Android-$version-all.apk" \
+    :application:app:assembleRelease
+cp "application/app/build/outputs/apk/release/VLC-Android-$version-all.apk" \
     "$out/vlc-redesign-android.apk"

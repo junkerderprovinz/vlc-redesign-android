@@ -12,8 +12,8 @@
 
 ## Signing
 
-No key is kept in the repository. The `signedRelease` build type reads the key from the environment at release
-time:
+No key is kept in the repository. When `RD_KEYSTORE_FILE` is set, the `release` build type signs with the key
+from the environment:
 
 | Variable | Meaning |
 |---|---|
@@ -24,11 +24,15 @@ time:
 
 ```
 RD_KEYSTORE_FILE=... RD_KEYSTORE_PASSWORD=... RD_KEY_ALIAS=... \
-  gradle --no-daemon :application:app:assembleSignedRelease
+  buildsystem/redesign/build-apk.sh 1.0.1 dist
 ```
 
-Without the variables `signedRelease` falls back to upstream's `keyStoreFile` / `storealias` / `storepwd`
-Gradle properties; with neither, use `assembleRelease` (unsigned) and sign with `apksigner` afterwards.
+Without the variables the APK is unsigned. F-Droid builds the same commit unsigned and ships it with our
+signature when both match (`metadata/vlcredesign.halleluja.design.yml` in fdroiddata), so a release build must
+differ from an unsigned one only by its signature: nothing in the APK may depend on the day, the machine or its
+NDK, and the web interface is built from its source with `npm ci`. `signedRelease` still reads upstream's
+`keyStoreFile` / `storealias` / `storepwd` Gradle properties.
+
 The application id is `vlcredesign.halleluja.design` (`.debug` for debug builds): the app installs beside VLC. The
 release key is kept outside the repository; every release must be signed with the same key, or users cannot update.
 

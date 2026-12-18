@@ -1583,13 +1583,13 @@ object LiveTv {
         }
     }
 
-    /** The project's form to suggest a source (as the desktop's suggestionUrl): a new discussion, its fields filled in. */
+    /** The project's form to suggest a source (as the desktop's suggestionUrl): a new issue, its fields filled in. */
     fun suggestionUrl(): String {
         val body = "**Name:** \n\n**Website:** \n\n**M3U playlist link:** \n\n**EPG (XMLTV) link:** \n\n" +
                 "**Languages / countries:** \n\n**Catch-up (how many days back):** \n\n**Films / series (VOD):** \n\n" +
                 "**Free or paid:** \n\n**Why it belongs in the catalog (and that it is legal):** \n"
-        return "https://github.com/KuchiSofts/vlc-redesign/discussions/new?category=ideas&title=" +
-                M3u.encode("IPTV source: ") + "&body=" + M3u.encode(body)
+        return "https://github.com/junkerderprovinz/vlc-redesign/issues/new?template=feature_request.yml&title=" +
+                M3u.encode("IPTV source: ") + "&idea=" + M3u.encode(body)
     }
 
     /* Films and series of an Xtream Codes account */

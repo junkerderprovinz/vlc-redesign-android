@@ -73,7 +73,7 @@ object OnlineSubtitles {
     private const val REQUEST_GAP_MS = 600L
 
     val userAgent: String get() = "VLC-Redesign/${BuildConfig.RD_VERSION_NAME}"
-    private val jsonUserAgent: String get() = "VLC-Redesign/${BuildConfig.RD_VERSION_NAME} (https://github.com/KuchiSofts/vlc-redesign)"
+    private val jsonUserAgent: String get() = "VLC-Redesign/${BuildConfig.RD_VERSION_NAME} (https://github.com/junkerderprovinz/vlc-redesign)"
 
     // ---------------------------------------------------------------------------------------------------------------
     // What is searched, what is found

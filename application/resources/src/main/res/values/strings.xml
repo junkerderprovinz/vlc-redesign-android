@@ -5,7 +5,7 @@
     <!-- Main VLC Interface -->
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
-    <string name="app_name" translatable="false">VLC Media Player Redesign</string>
+    <string name="app_name" translatable="false">VLC Redesign</string>
     <!-- VLC Redesign: the short name drawn as the logo text beside the cone (top bar) -->
     <string name="app_name_short" translatable="false">VLC</string>
     <string name="other">Other</string>

@@ -39,9 +39,9 @@ class RdUpdateCheckTest {
 
     private fun release(tag: String, vararg assets: String, draft: Boolean = false, prerelease: Boolean = false) =
         JSONObject().put("tag_name", tag).put("draft", draft).put("prerelease", prerelease)
-            .put("html_url", "https://github.com/KuchiSofts/vlc-redesign/releases/tag/$tag")
+            .put("html_url", "https://github.com/junkerderprovinz/vlc-redesign/releases/tag/$tag")
             .put("assets", JSONArray().apply {
-                for (a in assets) put(JSONObject().put("name", a).put("browser_download_url", "https://github.com/KuchiSofts/vlc-redesign/releases/download/$tag/$a"))
+                for (a in assets) put(JSONObject().put("name", a).put("browser_download_url", "https://github.com/junkerderprovinz/vlc-redesign/releases/download/$tag/$a"))
             })
 
     /** 0.6.4 had no APK: the update check must still find 0.6.3's (it read only "latest" before) */
@@ -53,8 +53,8 @@ class RdUpdateCheckTest {
             .put(release("v0.6.2", "vlc-redesign-0.6.2-android.apk"))
         val found = RdUpdateCheck.pick(list)
         assertEquals("0.6.3", found?.version)
-        assertEquals("https://github.com/KuchiSofts/vlc-redesign/releases/download/v0.6.3/vlc-redesign-0.6.3-android.apk", found?.apkUrl)
-        assertEquals("https://github.com/KuchiSofts/vlc-redesign/releases/tag/v0.6.3", found?.pageUrl)
+        assertEquals("https://github.com/junkerderprovinz/vlc-redesign/releases/download/v0.6.3/vlc-redesign-0.6.3-android.apk", found?.apkUrl)
+        assertEquals("https://github.com/junkerderprovinz/vlc-redesign/releases/tag/v0.6.3", found?.pageUrl)
     }
 
     /** "What's new" opens only the project's own releases page, whatever page the answer names */

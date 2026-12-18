@@ -366,7 +366,7 @@ class FeedbackActivity : BaseActivity(), DebugLogService.Client.Callback {
         var job: CompletableJob? = null
 
         /** VLC Redesign: where a problem of this app is reported (About's "Report a bug" opens the same page). */
-        const val RD_ISSUES_URL = "https://github.com/KuchiSofts/vlc-redesign/issues"
+        const val RD_ISSUES_URL = "https://github.com/junkerderprovinz/vlc-redesign/issues"
     }
 
 }

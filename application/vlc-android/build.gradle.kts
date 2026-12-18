@@ -40,7 +40,7 @@ fun hostName(): String {
         return providers.gradleProperty("forcedHostName").orNull ?: "Unknown"
     }
     // VLC Redesign: the project's name, never the account or computer that built it
-    return "KuchiSofts"
+    return "VLC Redesign"
 }
 
 fun dav1dVersion(): String {

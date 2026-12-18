@@ -16,7 +16,7 @@ val vlcMajorVersionVal = if (providers.gradleProperty("forceVlc4").orNull?.toBoo
 // so 0.5.5 = 3105050. It only grows with the version, whatever upstream's base (its own scheme put the redesign's
 // release counter in one digit of upstream's 3.7.2 = 30702xx: 0.5.0 = 3070250 ... 0.5.4 = 3070290, the last).
 // The last digit stays the ABI's (added per APK), and every code is above 0.5.4's.
-val redesignVersionName = "0.9.8"
+val redesignVersionName = providers.gradleProperty("redesignVersion").orNull ?: "1.0.0"
 val versionCodeVal = redesignVersionName.split('.').map { it.toInt() }.let { v -> 3100000 + 10 * (v[0] * 10000 + v[1] * 100 + v[2]) }
 
 // Remote Access release tags, shared with buildsystem/compile-remoteaccess.sh
@@ -25,16 +25,14 @@ val remoteAccessVersions = Properties().apply {
 }
 
 // VLC Redesign's own: it installs beside VideoLAN's VLC (org.videolan.vlc)
-extra["appId"] = "org.kuchisofts.vlcredesign"
+extra["appId"] = "io.github.junkerderprovinz.vlcredesign"
 extra["redesignVersionName"] = redesignVersionName
 extra["versionCode"] = versionCodeVal
 extra["vlcMajorVersion"] = vlcMajorVersionVal
 extra["versionName"] = if (vlcMajorVersionVal == 3) redesignVersionName else "4.0.0-preview - $versionCodeVal"
 extra["remoteAccessVersion"] = remoteAccessVersions.getProperty(if (vlcMajorVersionVal == 3) "remoteAccessVersionVlc3" else "remoteAccessVersionVlc4")
 extra["libvlcVersion"] = if (vlcMajorVersionVal == 3) "3.7.8" else "4.0.0-eap29"
-// (0.13.24 with our fix of #81, a cover stored as a video track: built from VideoLAN's tagged source. VideoLAN's
-// 0.13.25 is the same library: the same classes and the same libmla.so on arm64, armv7 and x86_64)
-extra["medialibraryVersion"] = if (vlcMajorVersionVal == 3) "0.13.24-rd1" else "0.13.22-vlc4"
+extra["medialibraryVersion"] = if (vlcMajorVersionVal == 3) "0.13.25" else "0.13.22-vlc4"
 
 extra["targetJVM"] = JavaVersion.VERSION_1_8
 extra["targetJVMKotlin"] = "1.8"

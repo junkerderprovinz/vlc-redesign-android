@@ -42,7 +42,7 @@ class RdAboutTest {
     @Test
     fun ideaLinkNamesTheVersion() {
         val url = RdAbout.ideaUrl("0.6.5")
-        assertTrue(url.startsWith("https://github.com/KuchiSofts/vlc-redesign/discussions/new?category=ideas&body="))
+        assertTrue(url.startsWith("https://github.com/junkerderprovinz/vlc-redesign/issues/new?template=feature_request.yml&idea="))
         assertTrue(decoded(url).endsWith("VLC Redesign 0.6.5 (Android)"))
         assertFalse("spaces are %20, not +", url.contains("+"))
     }
@@ -50,7 +50,7 @@ class RdAboutTest {
     @Test
     fun reportLinkFillsTheBugForm() {
         val url = RdAbout.reportUrl(listOf("VLC Redesign 0.6.5 (Android ARM64)", "Theme: Dark"), "0.6.5", "Android 14")
-        assertTrue(url.startsWith("https://github.com/KuchiSofts/vlc-redesign/issues/new?template=bug_report.yml&"))
+        assertTrue(url.startsWith("https://github.com/junkerderprovinz/vlc-redesign/issues/new?template=bug_report.yml&"))
         val text = decoded(url)
         assertTrue(text, text.contains("&version=0.6.5&"))
         assertTrue(text, text.contains("&install=Android app (APK)&"))

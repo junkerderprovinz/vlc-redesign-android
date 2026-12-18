@@ -1,6 +1,6 @@
 /*
  * VLC Redesign: the app's own update check. Once a day it reads the releases of
- * KuchiSofts/vlc-redesign on GitHub; when the newest release that carries an Android APK is newer
+ * junkerderprovinz/vlc-redesign on GitHub; when the newest release that carries an Android APK is newer
  * than this app, the user is offered to download it (Android installs it over this one: every
  * release is signed with the same key). Nothing is downloaded or installed by itself.
  * A desktop-only release (no APK) does not hide the last Android one: the list is read, not
@@ -29,10 +29,10 @@ object RdUpdateCheck {
     const val KEY_SKIPPED = "rd_update_skipped"
     /** the newest releases first; a few desktop-only ones in a row still leave the last APK in the page (ten: the
      *  notes and files of 30 made 1.4 MB to download each day) */
-    private const val RELEASES = "https://api.github.com/repos/KuchiSofts/vlc-redesign/releases?per_page=10"
-    const val RELEASES_PAGE = "https://github.com/KuchiSofts/vlc-redesign/releases"
+    private const val RELEASES = "https://api.github.com/repos/junkerderprovinz/vlc-redesign/releases?per_page=10"
+    const val RELEASES_PAGE = "https://github.com/junkerderprovinz/vlc-redesign/releases"
     /** where a release's files are: the only addresses the check hands to the browser */
-    private const val DOWNLOADS = "https://github.com/KuchiSofts/vlc-redesign/releases/download/"
+    private const val DOWNLOADS = "https://github.com/junkerderprovinz/vlc-redesign/releases/download/"
     private val INTERVAL = TimeUnit.DAYS.toMillis(1)
 
     data class Release(val version: String, val apkUrl: String, val pageUrl: String)

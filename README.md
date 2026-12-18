@@ -1,16 +1,17 @@
-# VLC Media Player Redesign for Android <sub><sup>(unofficial)</sup></sub>
+# VLC Redesign for Android
 
-**VLC for Android with the interface designed by [Juxtopposed](https://www.youtube.com/@juxtopposed).**
-The Android app of [VLC Media Player Redesign](https://github.com/KuchiSofts/vlc-redesign): the real VLC engine
-and codecs, under the design's Home, library, player bar, Customize Player, casting, Live TV and tablet layout.
+VLC for Android with the interface [Juxtopposed](https://www.youtube.com/@juxtopposed) designed. It is the Android
+app of [VLC Redesign](https://github.com/junkerderprovinz/vlc-redesign) and plays with the real VLC engine and codecs.
 
-- **Download:** the APK is published on the [desktop project's Releases](https://github.com/KuchiSofts/vlc-redesign/releases)
-  (not on Google Play). Its package is `org.kuchisofts.vlcredesign`, so it installs beside VLC.
-- **Design:** [Juxtopposed](https://www.youtube.com/@juxtopposed) (CC BY 4.0); first implementation by MrDouglax.
-- **Built on** [VLC for Android](https://code.videolan.org/videolan/vlc-android) by the VideoLAN team and
-  contributors. This is not an official VideoLAN product; VLC is a trademark of VideoLAN.
-- **Compiled by** KuchiSofts. Issues and ideas: [the desktop project's issues](https://github.com/KuchiSofts/vlc-redesign/issues).
-- **Building a release:** [buildsystem/redesign/RELEASE.md](buildsystem/redesign/RELEASE.md).
+- **Download:** every [VLC Redesign release](https://github.com/junkerderprovinz/vlc-redesign/releases) carries
+  the APK. Its package is `io.github.junkerderprovinz.vlcredesign`, so it installs next to VLC.
+- **Where it comes from:** the app started as a copy of
+  [KuchiSofts' VLC Media Player Redesign for Android](https://github.com/KuchiSofts/vlc-redesign-android), which put
+  the design on [VLC for Android](https://code.videolan.org/videolan/vlc-android) by the VideoLAN team and its
+  contributors. The git history keeps their work. The design is by Juxtopposed (CC BY 4.0), its first
+  implementation by MrDouglax.
+- This is not an official VideoLAN product. VLC is a trademark of VideoLAN.
+- **Issues and ideas:** [VLC Redesign's issues](https://github.com/junkerderprovinz/vlc-redesign/issues).
 
 License: GPL-2.0-or-later, as VLC for Android ([COPYING](COPYING)).
 

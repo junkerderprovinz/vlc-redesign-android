@@ -23,11 +23,11 @@ import java.net.URLEncoder
 import java.util.Locale
 
 object RdAbout {
-    const val REPOSITORY = "https://github.com/KuchiSofts/vlc-redesign"
+    const val REPOSITORY = "https://github.com/junkerderprovinz/vlc-redesign"
     /** the source of this app (GPL): the fork of VLC for Android, not VideoLAN's repository */
-    const val ANDROID_SOURCE = "https://github.com/KuchiSofts/vlc-redesign-android"
+    const val ANDROID_SOURCE = "https://github.com/junkerderprovinz/vlc-redesign-android"
     private const val REPORT_FORM = "$REPOSITORY/issues/new?template=bug_report.yml"
-    private const val IDEA_FORM = "$REPOSITORY/discussions/new?category=ideas"
+    private const val IDEA_FORM = "$REPOSITORY/issues/new?template=feature_request.yml"
     /** the bug form's choice for this app (.github/ISSUE_TEMPLATE/bug_report.yml) */
     const val INSTALL_TYPE = "Android app (APK)"
     /**
@@ -116,7 +116,7 @@ object RdAbout {
     private fun encode(text: String) = URLEncoder.encode(text, "UTF-8").replace("+", "%20")
 
     fun ideaUrl(version: String = BuildConfig.RD_VERSION_NAME) =
-        "$IDEA_FORM&body=" + encode("\n\n---\nVLC Redesign $version (Android)")
+        "$IDEA_FORM&idea=" + encode("\n\n---\nVLC Redesign $version (Android)")
 
     /** The bug form with the version, the kind of copy, the system and these lines filled in */
     fun reportUrl(environment: List<String>, version: String = BuildConfig.RD_VERSION_NAME,

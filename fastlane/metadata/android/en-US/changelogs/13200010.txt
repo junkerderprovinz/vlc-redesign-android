@@ -1,0 +1,6 @@
+The first release on F-Droid.
+
+* Live TV sends your sign-in and the subtitle services' keys only to their own server.
+* Live TV accounts stay out of the phone's cloud backup.
+* Subtitles load in the background, so the picture keeps playing smoothly when you add one.
+* Two subtitle files with the same name each keep their own right-to-left setting.

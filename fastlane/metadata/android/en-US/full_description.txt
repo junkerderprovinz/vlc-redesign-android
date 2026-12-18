@@ -1,0 +1,15 @@
+VLC Redesign is VLC for Android with the interface Juxtopposed designed. Underneath it is still VLC, so it plays almost any video or music file, network share and stream.
+
+What it does:
+
+* Your videos and music in a new layout, on phones, tablets and Android TV
+* Subtitles from the file or its folder, or searched online
+* Live TV from a playlist, with a program guide
+* Casting to a TV, subtitles included
+* Remote access: browse and play from a browser on the same network
+
+It installs next to VLC, so you can keep both.
+
+Where it comes from: Juxtopposed designed the new look, and KuchiSofts first built it on VLC for Android. This app continues from their code. VLC for Android and its engine are made by VideoLAN and the VLC contributors. VLC Redesign has no connection to VideoLAN, and VLC is a trademark of VideoLAN.
+
+Ideas and bug reports are welcome at https://github.com/junkerderprovinz/vlc-redesign/issues

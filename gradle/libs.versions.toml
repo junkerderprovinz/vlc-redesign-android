@@ -64,7 +64,7 @@ orchestrator = "1.4.2"
 test-core = "1.5.0"
 uiautomator = "2.2.0"
 falcon = "2.2.0"
-screengrab = "2.1.0"
+screengrab = "2.1.1"
 
 [libraries]
 # Desugaring

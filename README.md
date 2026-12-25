@@ -1,5 +1,9 @@
 # VLC Redesign for Android
 
+<p align="center">
+  <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" height="36"></a>
+</p>
+
 VLC for Android with the interface [Juxtopposed](https://www.youtube.com/@juxtopposed) designed. It is the Android
 app of [VLC Redesign](https://github.com/junkerderprovinz/vlc-redesign) and plays with the real VLC engine and codecs.
 

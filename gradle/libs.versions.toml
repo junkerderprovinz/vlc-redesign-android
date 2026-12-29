@@ -1,6 +1,6 @@
 [versions]
 # Build system & Plugins
-agp = "9.4.1"
+agp = "9.5.3"
 kotlin = "2.2.10"
 kotlinx-coroutines = "1.7.1"
 ksp = "2.3.6"
